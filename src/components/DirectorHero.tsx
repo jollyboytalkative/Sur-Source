@@ -380,7 +380,9 @@ export const DirectorHero: React.FC<DirectorHeroProps> = ({
                                                                                         ? '16 verified Hindi (Bollywood) song films (71 vocal songs · 1999–2014; excluding Telugu/Kannada/Tamil scores, Hindi-dubbed Jab Dil Kisi Pe Aata Hai, BGM-only Satya/Vaastav/Bhoot/Asoka/Naach/Housefull, non-film Mitti/Alisha/Gurus of Peace, unreleased Dus 1997, instrumentals & co-composers’ tracks)'
                                                                                         : activeDirectorId === 'vishal-shekhar'
                                                                                           ? '77 verified Hindi (Bollywood) song films (373 vocal songs · 1999–2025; excluding Bollywood Calling, Telugu/Marathi scores, TV serials, private singles, Chhalaang & Apna Sapna Money Money recreations, instrumentals & co-composers’ tracks)'
-                                                                                          : 'Verified chronological filmography'}
+                                                                                          : activeDirectorId === 'pritam'
+                                                                                            ? '143 verified Hindi (Bollywood) song films (1,030 vocal songs · 2001–2026; excluding Bengali/Telugu/Tamil/dubs, Forgotten Army series, unreleased Tu Meri Zindagi Hai, archival Bhool Bhulaiyaa 3, Tigers, The Perfect Husband, instrumentals & co-composers’ tracks)'
+                                                                                            : 'Verified chronological filmography'}
             </div>
           </div>
 

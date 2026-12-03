@@ -53,7 +53,7 @@ export const IntroHero: React.FC<IntroHeroProps> = ({
               <strong className="font-semibold text-[#1C1917]">
                 Aadesh Shrivastava, Anil Biswas, Anu Malik, Bappi Lahiri, C. Ramchandra, Chitragupt, Dilip Sen–Sameer Sen, Hemant Kumar, Himesh Reshammiya,
                 Ismail Darbar, Jaidev, Jatin–Lalit, Kalyanji–Anandji, Khayyam,
-                Nikhil–Vinay, Pankaj Mullick, Raamlaxman, R.D. Burman, Sajid–Wajid, Sandeep Chowta, Sanjeev–Darshan, Shankar–Ehsaan–Loy, Shankar–Jaikishan, Shiv–Hari, Usha Khanna, Uttam Singh, A. R. Rahman,
+                Nikhil–Vinay, Pankaj Mullick, Pritam, Raamlaxman, R.D. Burman, Sajid–Wajid, Sandeep Chowta, Sanjeev–Darshan, Shankar–Ehsaan–Loy, Shankar–Jaikishan, Shiv–Hari, Usha Khanna, Uttam Singh, A. R. Rahman,
                 Naushad, O.P. Nayyar, Anand–Milind, Laxmikant–Pyarelal, Madan
                 Mohan, Ravi, Roshan, S. D. Burman, Salil Chowdhury, Viju Shah, and Vishal–Shekhar
               </strong>

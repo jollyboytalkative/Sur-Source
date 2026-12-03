@@ -37,7 +37,8 @@ export type DirectorId =
   | 'pankaj-mullick'
   | 'sajid-wajid'
   | 'sandeep-chowta'
-  | 'vishal-shekhar';
+  | 'vishal-shekhar'
+  | 'pritam';
 
 export type AdaptationType = 'copied' | 'inspired' | 'original';
 

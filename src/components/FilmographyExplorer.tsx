@@ -159,7 +159,11 @@ type DecadeFilter =
   | 'vsh-1999-2005'
   | 'vsh-2006-2009'
   | 'vsh-2010-2014'
-  | 'vsh-2016-2025';
+  | 'vsh-2016-2025'
+  | 'pt-2001-2006'
+  | 'pt-2007-2011'
+  | 'pt-2012-2017'
+  | 'pt-2019-2026';
 
 export const FilmographyExplorer: React.FC<FilmographyExplorerProps> = ({
   directorId,
@@ -620,6 +624,29 @@ export const FilmographyExplorer: React.FC<FilmographyExplorerProps> = ({
         'vsh-war-2019',
         'vsh-pathaan-2023',
         'vsh-fighter-2024',
+        'pt-tere-liye-2001',
+        'pt-dhoom-2004',
+        'pt-gangster-2006',
+        'pt-woh-lamhe-2006',
+        'pt-bhool-bhulaiyaa-2007',
+        'pt-jab-we-met-2007',
+        'pt-life-in-a-metro-2007',
+        'pt-race-2008',
+        'pt-jannat-2008',
+        'pt-love-aaj-kal-2009',
+        'pt-ajab-prem-ki-ghazab-kahani-2009',
+        'pt-once-upon-a-time-in-mumbaai-2010',
+        'pt-barfi-2012',
+        'pt-cocktail-2012',
+        'pt-yeh-jawaani-hai-deewani-2013',
+        'pt-bajrangi-bhaijaan-2015',
+        'pt-ae-dil-hai-mushkil-2016',
+        'pt-dangal-2016',
+        'pt-jagga-jasoos-2017',
+        'pt-brahmastra-part-one-shiva-2022',
+        'pt-rocky-aur-rani-kii-prem-kahaani-2023',
+        'pt-metro-in-dino-2025',
+        'pt-cocktail-2-2026',
       ])
   );
 
@@ -767,6 +794,10 @@ export const FilmographyExplorer: React.FC<FilmographyExplorerProps> = ({
         if (decade === 'vsh-2006-2009' && (m.year < 2006 || m.year > 2009)) return false;
         if (decade === 'vsh-2010-2014' && (m.year < 2010 || m.year > 2014)) return false;
         if (decade === 'vsh-2016-2025' && m.year < 2016) return false;
+        if (decade === 'pt-2001-2006' && m.year > 2006) return false;
+        if (decade === 'pt-2007-2011' && (m.year < 2007 || m.year > 2011)) return false;
+        if (decade === 'pt-2012-2017' && (m.year < 2012 || m.year > 2017)) return false;
+        if (decade === 'pt-2019-2026' && m.year < 2019) return false;
 
         if (onlyWithAdaptations) {
           const hasAdapted = m.songs.some((s) => s.adaptationType !== 'original');
@@ -1109,7 +1140,15 @@ export const FilmographyExplorer: React.FC<FilmographyExplorerProps> = ({
                                                                                             { id: 'vsh-2010-2014', label: '2010–2014' },
                                                                                             { id: 'vsh-2016-2025', label: '2016–2025' },
                                                                                           ] as const)
-                                                                                        : ([
+                                                                                        : directorId === 'pritam'
+                                                                                          ? ([
+                                                                                              { id: 'all', label: 'All Eras (2001–2026)' },
+                                                                                              { id: 'pt-2001-2006', label: '2001–2006' },
+                                                                                              { id: 'pt-2007-2011', label: '2007–2011' },
+                                                                                              { id: 'pt-2012-2017', label: '2012–2017' },
+                                                                                              { id: 'pt-2019-2026', label: '2019–2026' },
+                                                                                            ] as const)
+                                                                                          : ([
                             {
                               id: 'all',
                               label:

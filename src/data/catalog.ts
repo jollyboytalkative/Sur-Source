@@ -39,6 +39,7 @@ import { PANKAJ_MULLICK_MOVIES } from './pankajMullickData.ts';
 import { SAJID_WAJID_MOVIES } from './sajidWajidData.ts';
 import { SANDEEP_CHOWTA_MOVIES } from './sandeepChowtaData.ts';
 import { VISHAL_SHEKHAR_MOVIES } from './vishalShekharData.ts';
+import { PRITAM_MOVIES } from './pritamData.ts';
 import { SUPPLEMENTAL_MOVIES } from './supplementalMovies.ts';
 import { SUPPLEMENTAL_TRACK_ADDITIONS } from './supplementalTracks.ts';
 import { DIRECT_VIDEO_LINKS } from './directVideoLinks.ts';
@@ -83,6 +84,7 @@ const BASE_DIRECTOR_MOVIES: MovieEntry[] = [
   ...SAJID_WAJID_MOVIES,
   ...SANDEEP_CHOWTA_MOVIES,
   ...VISHAL_SHEKHAR_MOVIES,
+  ...PRITAM_MOVIES,
 ];
 
 const RAW_ALL_DIRECTOR_MOVIES: MovieEntry[] = (() => {

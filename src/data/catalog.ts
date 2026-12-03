@@ -35,6 +35,10 @@ import { C_RAMCHANDRA_MOVIES } from './cRamchandraData.ts';
 import { ANIL_BISWAS_MOVIES } from './anilBiswasData.ts';
 import { CHITRAGUPT_MOVIES } from './chitraguptData.ts';
 import { HEMANT_KUMAR_MOVIES } from './hemantKumarData.ts';
+import { PANKAJ_MULLICK_MOVIES } from './pankajMullickData.ts';
+import { SAJID_WAJID_MOVIES } from './sajidWajidData.ts';
+import { SANDEEP_CHOWTA_MOVIES } from './sandeepChowtaData.ts';
+import { VISHAL_SHEKHAR_MOVIES } from './vishalShekharData.ts';
 import { SUPPLEMENTAL_MOVIES } from './supplementalMovies.ts';
 import { SUPPLEMENTAL_TRACK_ADDITIONS } from './supplementalTracks.ts';
 import { DIRECT_VIDEO_LINKS } from './directVideoLinks.ts';
@@ -75,6 +79,10 @@ const BASE_DIRECTOR_MOVIES: MovieEntry[] = [
   ...ANIL_BISWAS_MOVIES,
   ...CHITRAGUPT_MOVIES,
   ...HEMANT_KUMAR_MOVIES,
+  ...PANKAJ_MULLICK_MOVIES,
+  ...SAJID_WAJID_MOVIES,
+  ...SANDEEP_CHOWTA_MOVIES,
+  ...VISHAL_SHEKHAR_MOVIES,
 ];
 
 const RAW_ALL_DIRECTOR_MOVIES: MovieEntry[] = (() => {

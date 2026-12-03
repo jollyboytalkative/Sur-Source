@@ -13,7 +13,25 @@ function getSeoConfig(): Promise<SeoConfigModule> {
   return seoConfigPromise;
 }
 
-const PORT = Number(process.env.PORT || 3000);
+function resolveListenPort(): number {
+  const portFlagIdx = process.argv.indexOf('--port');
+  if (portFlagIdx !== -1) {
+    const cliPort = Number(process.argv[portFlagIdx + 1]);
+    if (Number.isInteger(cliPort) && cliPort > 0) {
+      return cliPort;
+    }
+  }
+  const eqFlag = process.argv.find((arg) => arg.startsWith('--port='));
+  if (eqFlag) {
+    const cliPort = Number(eqFlag.slice('--port='.length));
+    if (Number.isInteger(cliPort) && cliPort > 0) {
+      return cliPort;
+    }
+  }
+  return Number(process.env.PORT || 3000);
+}
+
+const PORT = resolveListenPort();
 
 function escapeHtmlAttr(value: string): string {
   return value
@@ -241,7 +259,12 @@ async function startServer(): Promise<void> {
   if (process.env.NODE_ENV !== 'production') {
     const viteReady = import('vite').then(({ createServer: createViteServer }) =>
       createViteServer({
-        server: { middlewareMode: true },
+        server: {
+          middlewareMode: true,
+          ...(process.env.DISABLE_HMR === 'true'
+            ? { hmr: false, ws: false }
+            : {}),
+        },
         appType: 'spa',
       })
     );
@@ -296,6 +319,9 @@ async function startServer(): Promise<void> {
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Sur & Source server listening on http://0.0.0.0:${PORT}`);
+    setImmediate(() => {
+      void getSeoConfig().catch(() => {});
+    });
   });
 }
 

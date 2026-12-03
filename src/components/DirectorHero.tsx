@@ -372,7 +372,15 @@ export const DirectorHero: React.FC<DirectorHeroProps> = ({
                                                                                 ? '134 verified Hindi (Bollywood) song films (723 vocal songs · 1946–1988; excluding Bhojpuri/Gujarati/Punjabi scores, Hindi dubs Jeevan Taara & Rangeen Duniyaa, Dost BGM-only, non-film albums, misattributions, instrumentals & unuploaded 1946–1950 films)'
                                                                                 : activeDirectorId === 'hemant-kumar'
                                                                                   ? '54 verified Hindi (Bollywood) song films (397 vocal songs · 1952–1979; excluding 150+ Bengali scores, Devi Choudhurani 1969, Do Mastane 1958, Hemant Bhosle credits, singer-only Baat Ek Raat Ki, non-film albums, instrumentals & 7 unuploaded 1954–1957 tracks)'
-                                                                                  : 'Verified chronological filmography'}
+                                                                                  : activeDirectorId === 'pankaj-mullick'
+                                                                                    ? '22 verified Hindi (Bollywood) song films (132 vocal songs · 1933–1954; excluding Bengali versions, non-film singles, R. C. Boral/Timir Baran early New Theatres credits, Jamal Sen’s Kasturi solos, Lata tribute cover, misattributions & unuploaded Badi Didi/Chhoti Maa/Naya Safar)'
+                                                                                    : activeDirectorId === 'sajid-wajid'
+                                                                                      ? '82 verified Hindi (Bollywood) song films (366 vocal songs · 1998–2024; excluding non-film Deewana/Khoya Khoya Chand/Tera Intezar albums & singles, Telugu Abhinetri/Tamil Devi, unreleased 3 Dev, Yeh Dooriyan/Bhaag Johnny/Baa Baaa Black Sheep/Housefull 5, Lalit Pandit’s Munni Badnaam Hui, instrumentals & co-composers’ tracks)'
+                                                                                      : activeDirectorId === 'sandeep-chowta'
+                                                                                        ? '16 verified Hindi (Bollywood) song films (71 vocal songs · 1999–2014; excluding Telugu/Kannada/Tamil scores, Hindi-dubbed Jab Dil Kisi Pe Aata Hai, BGM-only Satya/Vaastav/Bhoot/Asoka/Naach/Housefull, non-film Mitti/Alisha/Gurus of Peace, unreleased Dus 1997, instrumentals & co-composers’ tracks)'
+                                                                                        : activeDirectorId === 'vishal-shekhar'
+                                                                                          ? '77 verified Hindi (Bollywood) song films (373 vocal songs · 1999–2025; excluding Bollywood Calling, Telugu/Marathi scores, TV serials, private singles, Chhalaang & Apna Sapna Money Money recreations, instrumentals & co-composers’ tracks)'
+                                                                                          : 'Verified chronological filmography'}
             </div>
           </div>
 

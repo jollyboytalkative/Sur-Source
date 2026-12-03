@@ -143,7 +143,23 @@ type DecadeFilter =
   | 'hk-1952-1956'
   | 'hk-1957-1961'
   | 'hk-1962-1966'
-  | 'hk-1967-1979';
+  | 'hk-1967-1979'
+  | 'pm-1933-1938'
+  | 'pm-1939-1942'
+  | 'pm-1943-1949'
+  | 'pm-1950-1954'
+  | 'sw-1998-2004'
+  | 'sw-2005-2009'
+  | 'sw-2010-2013'
+  | 'sw-2014-2024'
+  | 'sch-1999-2001'
+  | 'sch-2002-2003'
+  | 'sch-2006-2008'
+  | 'sch-2011-2014'
+  | 'vsh-1999-2005'
+  | 'vsh-2006-2009'
+  | 'vsh-2010-2014'
+  | 'vsh-2016-2025';
 
 export const FilmographyExplorer: React.FC<FilmographyExplorerProps> = ({
   directorId,
@@ -550,6 +566,60 @@ export const FilmographyExplorer: React.FC<FilmographyExplorerProps> = ({
         'hk-khamoshi-1969',
         'hk-bees-saal-pehle-1972',
         'hk-love-in-canada-1979',
+        'pm-yahudi-ki-ladki-1933',
+        'pm-dhoop-chhaon-1935',
+        'pm-mukti-1937',
+        'pm-dharti-mata-1938',
+        'pm-kapala-kundala-1939',
+        'pm-dushman-1939',
+        'pm-zindagi-1940',
+        'pm-nartaki-1940',
+        'pm-doctor-1941',
+        'pm-kashinath-1943',
+        'pm-meri-bahen-1944',
+        'pm-yatrik-1952',
+        'pm-zalzala-1952',
+        'pm-kasturi-1954',
+        'sw-pyaar-kiya-to-darna-kya-1998',
+        'sw-hello-brother-1999',
+        'sw-tere-naam-2003',
+        'sw-mujhse-shaadi-karogi-2004',
+        'sw-partner-2007',
+        'sw-wanted-2009',
+        'sw-veer-2010',
+        'sw-dabangg-2010',
+        'sw-housefull-2-2012',
+        'sw-rowdy-rathore-2012',
+        'sw-dabangg-2-2012',
+        'sw-main-tera-hero-2014',
+        'sw-satyameva-jayate-2018',
+        'sch-mast-1999',
+        'sch-jungle-2000',
+        'sch-pyaar-tune-kya-kiya-2001',
+        'sch-company-2002',
+        'sch-bollywood-hollywood-2002',
+        'sch-dum-2003',
+        'sch-samay-2003',
+        'sch-boom-2003',
+        'sch-saheb-biwi-aur-gangster-returns-2013',
+        'vsh-pyaar-mein-kabhi-kabhi-1999',
+        'vsh-jhankaar-beats-2003',
+        'vsh-dus-2005',
+        'vsh-om-shanti-om-2007',
+        'vsh-bachna-ae-haseeno-2008',
+        'vsh-dostana-2008',
+        'vsh-anjaana-anjaani-2010',
+        'vsh-i-hate-luv-storys-2010',
+        'vsh-ra-one-2011',
+        'vsh-the-dirty-picture-2011',
+        'vsh-student-of-the-year-2012',
+        'vsh-chennai-express-2013',
+        'vsh-hasee-toh-phasee-2014',
+        'vsh-sultan-2016',
+        'vsh-befikre-2016',
+        'vsh-war-2019',
+        'vsh-pathaan-2023',
+        'vsh-fighter-2024',
       ])
   );
 
@@ -681,6 +751,22 @@ export const FilmographyExplorer: React.FC<FilmographyExplorerProps> = ({
         if (decade === 'hk-1957-1961' && (m.year < 1957 || m.year > 1961)) return false;
         if (decade === 'hk-1962-1966' && (m.year < 1962 || m.year > 1966)) return false;
         if (decade === 'hk-1967-1979' && m.year < 1967) return false;
+        if (decade === 'pm-1933-1938' && m.year > 1938) return false;
+        if (decade === 'pm-1939-1942' && (m.year < 1939 || m.year > 1942)) return false;
+        if (decade === 'pm-1943-1949' && (m.year < 1943 || m.year > 1949)) return false;
+        if (decade === 'pm-1950-1954' && m.year < 1950) return false;
+        if (decade === 'sw-1998-2004' && m.year > 2004) return false;
+        if (decade === 'sw-2005-2009' && (m.year < 2005 || m.year > 2009)) return false;
+        if (decade === 'sw-2010-2013' && (m.year < 2010 || m.year > 2013)) return false;
+        if (decade === 'sw-2014-2024' && m.year < 2014) return false;
+        if (decade === 'sch-1999-2001' && m.year > 2001) return false;
+        if (decade === 'sch-2002-2003' && (m.year < 2002 || m.year > 2003)) return false;
+        if (decade === 'sch-2006-2008' && (m.year < 2006 || m.year > 2008)) return false;
+        if (decade === 'sch-2011-2014' && m.year < 2011) return false;
+        if (decade === 'vsh-1999-2005' && m.year > 2005) return false;
+        if (decade === 'vsh-2006-2009' && (m.year < 2006 || m.year > 2009)) return false;
+        if (decade === 'vsh-2010-2014' && (m.year < 2010 || m.year > 2014)) return false;
+        if (decade === 'vsh-2016-2025' && m.year < 2016) return false;
 
         if (onlyWithAdaptations) {
           const hasAdapted = m.songs.some((s) => s.adaptationType !== 'original');
@@ -991,7 +1077,39 @@ export const FilmographyExplorer: React.FC<FilmographyExplorerProps> = ({
                                                                                     { id: 'hk-1962-1966', label: '1962–1966' },
                                                                                     { id: 'hk-1967-1979', label: '1967–1979' },
                                                                                   ] as const)
-                                                                                : ([
+                                                                                : directorId === 'pankaj-mullick'
+                                                                                  ? ([
+                                                                                      { id: 'all', label: 'All Eras (1933–1954)' },
+                                                                                      { id: 'pm-1933-1938', label: '1933–1938' },
+                                                                                      { id: 'pm-1939-1942', label: '1939–1942' },
+                                                                                      { id: 'pm-1943-1949', label: '1943–1949' },
+                                                                                      { id: 'pm-1950-1954', label: '1950–1954' },
+                                                                                    ] as const)
+                                                                                  : directorId === 'sajid-wajid'
+                                                                                    ? ([
+                                                                                        { id: 'all', label: 'All Eras (1998–2024)' },
+                                                                                        { id: 'sw-1998-2004', label: '1998–2004' },
+                                                                                        { id: 'sw-2005-2009', label: '2005–2009' },
+                                                                                        { id: 'sw-2010-2013', label: '2010–2013' },
+                                                                                        { id: 'sw-2014-2024', label: '2014–2024' },
+                                                                                      ] as const)
+                                                                                    : directorId === 'sandeep-chowta'
+                                                                                      ? ([
+                                                                                          { id: 'all', label: 'All Eras (1999–2014)' },
+                                                                                          { id: 'sch-1999-2001', label: '1999–2001' },
+                                                                                          { id: 'sch-2002-2003', label: '2002–2003' },
+                                                                                          { id: 'sch-2006-2008', label: '2006–2008' },
+                                                                                          { id: 'sch-2011-2014', label: '2011–2014' },
+                                                                                        ] as const)
+                                                                                      : directorId === 'vishal-shekhar'
+                                                                                        ? ([
+                                                                                            { id: 'all', label: 'All Eras (1999–2025)' },
+                                                                                            { id: 'vsh-1999-2005', label: '1999–2005' },
+                                                                                            { id: 'vsh-2006-2009', label: '2006–2009' },
+                                                                                            { id: 'vsh-2010-2014', label: '2010–2014' },
+                                                                                            { id: 'vsh-2016-2025', label: '2016–2025' },
+                                                                                          ] as const)
+                                                                                        : ([
                             {
                               id: 'all',
                               label:

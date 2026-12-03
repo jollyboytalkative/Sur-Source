@@ -33,7 +33,11 @@ export type DirectorId =
   | 'c-ramchandra'
   | 'anil-biswas'
   | 'chitragupt'
-  | 'hemant-kumar';
+  | 'hemant-kumar'
+  | 'pankaj-mullick'
+  | 'sajid-wajid'
+  | 'sandeep-chowta'
+  | 'vishal-shekhar';
 
 export type AdaptationType = 'copied' | 'inspired' | 'original';
 

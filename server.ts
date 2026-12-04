@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 import express, { type Request } from 'express';
 type SeoConfigModule = typeof import('./src/seo/seoConfig.ts');
@@ -28,7 +29,15 @@ function resolveListenPort(): number {
       return cliPort;
     }
   }
-  return Number(process.env.PORT || 3000);
+  const envPort = Number(process.env.PORT);
+  if (
+    Number.isInteger(envPort) &&
+    envPort > 0 &&
+    (process.env.NODE_ENV === 'production' || envPort !== 8080)
+  ) {
+    return envPort;
+  }
+  return 3000;
 }
 
 const PORT = resolveListenPort();
@@ -169,6 +178,7 @@ async function injectSeoMeta(html: string, req: Request): Promise<string> {
 
 async function startServer(): Promise<void> {
   const app = express();
+  const httpServer = http.createServer(app);
   app.set('trust proxy', true);
   app.use(express.json({ limit: '1mb' }));
 
@@ -256,21 +266,30 @@ async function startServer(): Promise<void> {
     }
   });
 
+  let viteServerPromise: Promise<import('vite').ViteDevServer> | null = null;
+
   if (process.env.NODE_ENV !== 'production') {
-    const viteReady = import('vite').then(({ createServer: createViteServer }) =>
-      createViteServer({
-        server: {
-          middlewareMode: true,
-          ...(process.env.DISABLE_HMR === 'true'
-            ? { hmr: false, ws: false }
-            : {}),
-        },
-        appType: 'spa',
-      })
-    );
+    const hmrDisabled = process.env.DISABLE_HMR === 'true';
+    viteServerPromise = import('vite')
+      .then(({ createServer: createViteServer }) =>
+        createViteServer({
+          server: {
+            middlewareMode: true,
+            hmr: hmrDisabled ? false : { server: httpServer },
+            ws: hmrDisabled ? false : undefined,
+            watch: hmrDisabled ? null : {},
+          },
+          appType: 'spa',
+        })
+      )
+      .catch((err) => {
+        console.error('Vite dev server initialization error:', err);
+        throw err;
+      });
+
     app.use(async (req, res, next) => {
       try {
-        const vite = await viteReady;
+        const vite = await viteServerPromise!;
         const accept = req.headers.accept ?? '';
         const isPageRequest =
           req.method === 'GET' &&
@@ -317,12 +336,47 @@ async function startServer(): Promise<void> {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Sur & Source server listening on http://0.0.0.0:${PORT}`);
-    setImmediate(() => {
-      void getSeoConfig().catch(() => {});
-    });
+  httpServer.on('error', (err) => {
+    console.error('Server failed to listen:', err);
+    process.exit(1);
   });
+
+  httpServer.listen(PORT, '0.0.0.0', () => {
+    console.log(`Sur & Source server listening on http://0.0.0.0:${PORT}`);
+    if (viteServerPromise) {
+      void viteServerPromise
+        .then(() => {
+          setTimeout(() => {
+            void getSeoConfig().catch(() => {});
+          }, 500).unref();
+        })
+        .catch(() => {});
+    } else {
+      setTimeout(() => {
+        void getSeoConfig().catch(() => {});
+      }, 200).unref();
+    }
+  });
+
+  const shutdown = (signal: string) => {
+    console.log(`Received ${signal}, shutting down Sur & Source server...`);
+    httpServer.close(() => {
+      if (viteServerPromise) {
+        void viteServerPromise
+          .then((vite) => vite.close())
+          .finally(() => process.exit(0));
+      } else {
+        process.exit(0);
+      }
+    });
+    setTimeout(() => process.exit(0), 2000).unref();
+  };
+
+  process.once('SIGTERM', () => shutdown('SIGTERM'));
+  process.once('SIGINT', () => shutdown('SIGINT'));
 }
 
-void startServer();
+void startServer().catch((err) => {
+  console.error('Fatal server startup error:', err);
+  process.exit(1);
+});
